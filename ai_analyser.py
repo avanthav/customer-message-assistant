@@ -27,7 +27,7 @@ Customer message:
 
     # Send the prompt to Gemini and ask for JSON back
     response = client.models.generate_content(
-        model="gemini-4-hydrogen",
+        model="gemini-3.1-flash-lite",
         contents=prompt,
         config={"response_mime_type": "application/json"},
     )

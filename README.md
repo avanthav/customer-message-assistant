@@ -25,13 +25,17 @@ An AI-powered assistant for a finance company that reads customer messages in **
 
 The assistant was tested on a set of sample Sinhala and English customer messages, each labelled with the correct category (`customer_messages.csv`). `run_eval.py` compares the AI's category with the expected one.
 
-**Result: 100% category accuracy (15 of 15 messages analysed correctly).**
+**Result: 95% category accuracy (19 of 20 messages categorised correctly)** with `gemini-3.1-flash-lite`, on 27 December 2026.
+
+The one miss was a question about fixed deposit interest rates, labelled `general` but categorised as `loan_enquiry`. Results can vary slightly between runs: the previous run with the same model scored 18 of 20.
+
+The score covers the category only. Urgency and reply quality are not scored. In this run, one English message got a reply in Sinhala.
 
 All sample messages are made up. No real customer data is used.
 
 ## How it works
 
-1. A customer message is sent to the **Gemini API** with a prompt that defines the role, the categories and the expected JSON output
+1. A customer message is sent to the **Gemini API** (`gemini-3.1-flash-lite`) with a prompt that defines the role, the categories and the expected JSON output
 2. The AI returns JSON with `category`, `urgency` and `reply`
 3. The result is shown in a **Streamlit** web app
 
@@ -40,7 +44,7 @@ The evaluation script includes **error handling and retry logic**, because the f
 ## Tech stack
 
 - **Python**
-- **Gemini API** (`google-genai`)
+- **Gemini API**, model `gemini-3.1-flash-lite` (`google-genai` library)
 - **pandas** for data handling and analysis
 - **Streamlit** for the web app, deployed on Streamlit Community Cloud
 - **python-dotenv** to keep the API key out of the code

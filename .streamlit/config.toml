@@ -1,0 +1,7 @@
+# Set the brand colour per theme. A single [theme] block would create one custom
+# theme based on light, and the app would stop following the user's dark mode.
+[theme.light]
+primaryColor = "#1E6F5C"
+
+[theme.dark]
+primaryColor = "#1E6F5C"
