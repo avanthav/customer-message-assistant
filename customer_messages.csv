@@ -1,0 +1,21 @@
+id,message,expected_category
+1,"මගේ loan installment එක මේ මාසේ ගෙවන්න බැහැ. කාලය දීර්ඝ කරන්න පුළුවන්ද?",payment_issue
+2,"Personal loan එකක් ගන්න මොනවද ඕන documents?",loan_enquiry
+3,"මම ඊයේ ගෙවපු මුදල තවම මගේ account එකේ පෙන්නන්නේ නැහැ.",payment_issue
+4,"ඔබේ ශාඛාව ඉරිදා විවෘතද?",general
+5,"මට ලැබුණු සේවාව ගොඩක් නරකයි. කවුරුත් call එකට උත්තර දෙන්නේ නැහැ.",complaint
+6,"Fixed deposit එකකට පොලී අනුපාතය කීයද?",general
+7,"මගේ ගිණුමේ ශේෂය දැනගන්නේ කොහොමද?",account_request
+8,"Leasing එකක් ගන්න ඕන, වාහනය 2018 model එකක්.",loan_enquiry
+9,"මගේ phone number එක වෙනස් කරන්න ඕන.",account_request
+10,"වැරදි මුදලක් මගේ account එකෙන් කපලා. ඉක්මනට බලන්න.",payment_issue
+11,"Hi, what is the interest rate for a gold loan?",loan_enquiry
+12,"I paid my installment yesterday but still received a late payment SMS.",payment_issue
+13,"Can I settle my loan early? Is there a penalty?",loan_enquiry
+14,"Your branch staff were very rude to me today.",complaint
+15,"How do I open a savings account for my child?",account_request
+16,"My online payment failed but the money was deducted from my bank.",payment_issue
+17,"I want to apply for a business loan of Rs 2 million.",loan_enquiry
+18,"Please send me my loan statement for 2026.",account_request
+19,"Thank you for the quick service at the Kandy branch!",general
+20,"I lost my passbook. What should I do?",account_request

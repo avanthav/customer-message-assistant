@@ -1,0 +1,42 @@
+import os
+import json
+from dotenv import load_dotenv
+from google import genai
+
+# Load the API key and connect to Gemini
+load_dotenv()
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+
+# The categories the AI can choose from
+CATEGORIES = ["loan_enquiry", "payment_issue", "complaint", "account_request", "general"]
+
+def analyse_message(message):
+    # The instructions we give to the AI (the prompt)
+    prompt = f"""You are a customer service assistant for a finance company in Sri Lanka.
+
+Read the customer message below and return JSON with exactly these keys:
+- "category": one of {CATEGORIES}
+- "urgency": one of ["low", "medium", "high"]
+- "reply": a short, polite reply in the same language as the message
+
+Customer message:
+{message}
+"""
+
+    # Send the prompt to Gemini and ask for JSON back
+    response = client.models.generate_content(
+        model="gemini-4-hydrogen",
+        contents=prompt,
+        config={"response_mime_type": "application/json"},
+    )
+
+    # Turn the AI's JSON text into a Python dictionary
+    return json.loads(response.text)
+
+
+# Test with one message (runs only when we run this file directly)
+if __name__ == "__main__":
+    result = analyse_message("My online payment failed but the money was deducted from my bank.")
+    print("Category:", result["category"])
+    print("Urgency:", result["urgency"])
+    print("Reply:", result["reply"])    
