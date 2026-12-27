@@ -19,7 +19,9 @@ Read the customer message below and return JSON with exactly these keys:
 - "urgency": one of ["low", "medium", "high"]
 - "reply": a short, polite reply in the same language as the message
 
+Never ask the customer to share passwords, PINs, NIC numbers or account numbers in a message. For urgent issues like a lost card, tell them to call the hotline or visit a branch.
 Customer message:
+
 {message}
 """
 
